@@ -1,7 +1,9 @@
 name: Keep Supabase active
 on:
   schedule:
-    - cron: "17 6 */3 * *"
+    # Supabase counts database activity over 7 days; a call every 3 days was
+    # not enough (pause warning on 2026-12-05). Twice a day, every day.
+    - cron: "17 6,18 * * *"
   workflow_dispatch:
 jobs:
   ping:
